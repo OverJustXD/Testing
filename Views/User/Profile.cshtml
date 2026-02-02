@@ -1,0 +1,19 @@
+﻿@using Domain.Models
+@model User
+
+<div class="container mt-5">
+    <h2>Profile</h2>
+    <div class="card p-3" style="max-width: 500px;">
+        <div class="mb-3">
+            <strong>Name:</strong> @Model.Name
+        </div>
+        <div class="mb-3">
+            <strong>Email:</strong> @Model.Email
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="EditProfile" class="btn btn-primary me-2">Edit</a>
+            <a asp-action="Logout" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</div>

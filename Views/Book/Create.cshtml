@@ -1,0 +1,39 @@
+﻿@using Domain.Models
+@model Book
+
+<div class="container mt-4">
+    <h1 class="mb-3">@ViewData["Title"]</h1>
+    <p class="text-muted">
+        Fill out the form below to @ViewData["ActionDescription"] a book in the library.
+        You can optionally assign it to a borrower.
+    </p>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Book Title</label>
+            <input asp-for="Title" class="form-control" placeholder="Enter the book title" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label">Author</label>
+            <input asp-for="Author" class="form-control" placeholder="Enter author's name" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="YearPublished" class="form-label">Year Published</label>
+            <input asp-for="YearPublished" class="form-control" placeholder="e.g., 2023" />
+            <span asp-validation-for="YearPublished" class="text-danger"></span>
+        </div>
+
+
+
+        <button type="submit" class="btn btn-success">@ViewData["SubmitButton"]Sumbit</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
